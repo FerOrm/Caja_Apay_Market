@@ -1,0 +1,2343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arqueo y Cuadre de Caja ApayMarket</title>
+  <style>
+    :root {
+      --navy: #0f2547;
+      --navy-light: #1e3a6d;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      padding-bottom: 40px;
+    }
+
+    /* ================= HEADER ================= */
+    .topbar {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 16px 22px;
+      box-shadow: 0 2px 10px rgba(15, 37, 71, 0.2);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .date-selector-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 5px 8px;
+      border-radius: 8px;
+    }
+
+    .date-selector-group label {
+      font-size: 0.78rem;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .date-selector-group select {
+      background: #fff;
+      color: var(--text);
+      border: none;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-success {
+      background: #16a34a;
+      color: #fff;
+    }
+    .btn-success:hover { background: #15803d; }
+
+    .btn-ticket {
+      background: #f59e0b;
+      color: #111827;
+    }
+    .btn-ticket:hover { background: #d97706; color: #fff; }
+
+    .btn-light {
+      background: #ffffff;
+      color: var(--navy);
+    }
+    .btn-light:hover { background: #e2e8f0; }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .btn-danger-soft {
+      background: rgba(239, 68, 68, 0.2);
+      color: #fecaca;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+    .btn-danger-soft:hover { background: #dc2626; color: #fff; }
+
+    /* ================= LAYOUT ================= */
+    .container {
+      max-width: 1320px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-header.subtle {
+      background: #f8fafc;
+      color: var(--navy);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .card-body {
+      padding: 14px;
+    }
+
+    /* ================= METADATA BAR ================= */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #fff;
+      font-family: inherit;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    /* ================= KPI STRIP ================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .kpi-result.positive {
+      background: var(--green-bg);
+      border-color: #86efac;
+      color: var(--green);
+    }
+    .kpi-result.negative {
+      background: var(--red-bg);
+      border-color: #fca5a5;
+      color: var(--red);
+    }
+    .kpi-result.zero {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      color: #1e40af;
+    }
+
+    /* ================= WORKSPACE GRID ================= */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cash-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 680px) {
+      .cash-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ================= TABLES ================= */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--border-soft);
+      text-align: left;
+    }
+
+    th {
+      background: #e2e8f0;
+      color: var(--navy);
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .table-subhead {
+      background: var(--navy);
+      color: #fff;
+      text-align: center;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+    }
+
+    .total-row td {
+      background: #dbeafe;
+      font-weight: 800;
+      color: var(--navy);
+      border-top: 2px solid #93c5fd;
+      border-bottom: none;
+    }
+
+    .input-cell {
+      width: 100%;
+      max-width: 120px;
+      padding: 5px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-align: right;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #fef9c3;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .input-cell:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+    }
+
+    .input-cell.wester {
+      background: #ffedd5;
+      border-color: #fdba74;
+    }
+
+    /* ================= MOVEMENTS ================= */
+    .mov-form {
+      display: grid;
+      grid-template-columns: 155px 1fr 115px auto;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 680px) {
+      .mov-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mov-form select,
+    .mov-form input {
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .badge-retiro { background: #fef3c7; color: #92400e; }
+    .badge-gasto { background: #fee2e2; color: #991b1b; }
+    .badge-reposicion { background: #dcfce7; color: #166534; }
+
+    .btn-icon-del {
+      background: transparent;
+      border: none;
+      color: #dc2626;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .btn-icon-del:hover { background: #fee2e2; }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.83rem;
+      padding: 12px;
+      font-style: italic;
+    }
+
+    /* ================= COMPARATIVE HIGHLIGHTS ================= */
+    .row-highlight-net td {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+    .row-highlight-wester td {
+      background: #fff7ed;
+      color: #9a3412;
+      font-weight: 700;
+    }
+    .row-final-result.pos td {
+      background: var(--green-bg);
+      color: var(--green);
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .row-final-result.neg td {
+      background: var(--red-bg);
+      color: var(--red);
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .row-final-result.zero td {
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .backup-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .backup-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: #cbd5e1; }
+
+    /* ================= MODALS ================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 460px;
+      width: 100%;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-header {
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1.3rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-body {
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* ================= TICKET 80MM PREVIEW & DESIGN ================= */
+    .ticket-preview-wrap {
+      background: #e2e8f0;
+      padding: 14px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .ticket-paper {
+      width: 72mm;
+      background: #ffffff;
+      color: #000000;
+      font-family: "Courier New", Courier, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.32;
+      padding: 4mm 3mm;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .tk-center { text-align: center; }
+    .tk-bold { font-weight: 700; }
+    .tk-title { font-size: 13px; font-weight: 700; letter-spacing: 0.3px; }
+    .tk-subtitle { font-size: 11px; font-weight: 700; }
+    .tk-sep {
+      border-top: 1px dashed #000000;
+      margin: 5px 0;
+    }
+    .tk-sep-solid {
+      border-top: 2px solid #000000;
+      margin: 5px 0;
+    }
+    .tk-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      margin: 1.5px 0;
+    }
+    .tk-row span:first-child {
+      overflow-wrap: anywhere;
+    }
+    .tk-row span:last-child {
+      white-space: nowrap;
+      text-align: right;
+    }
+    .tk-section {
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-top: 4px;
+      margin-bottom: 2px;
+      font-size: 11px;
+    }
+    .tk-result-box {
+      border: 1.5px solid #000000;
+      padding: 4px 5px;
+      margin: 6px 0;
+    }
+    .tk-sign {
+      margin-top: 26px;
+      text-align: center;
+    }
+    .tk-sign-line {
+      border-top: 1px solid #000000;
+      width: 82%;
+      margin: 0 auto 3px;
+    }
+
+    .checkbox-inline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ================= TOAST ================= */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 500;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= PRINT CONTAINERS (HIDDEN ON SCREEN) ================= */
+    #print-a4-root,
+    #print-ticket-root {
+      display: none;
+    }
+
+    /* ================= A4 PRINT STYLES ================= */
+    .a4-sheet {
+      color: #000;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10.5px;
+      line-height: 1.3;
+    }
+    .a4-header {
+      border-bottom: 2px solid #0f2547;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .a4-header h2 {
+      font-size: 16px;
+      color: #0f2547;
+      margin: 0;
+    }
+    .a4-meta {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: #f1f5f9;
+      border: 1px solid #94a3b8;
+      padding: 6px 8px;
+      margin-bottom: 10px;
+      font-size: 10px;
+    }
+    .a4-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .a4-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+    }
+    .a4-table th,
+    .a4-table td {
+      border: 1px solid #475569;
+      padding: 3.5px 6px;
+    }
+    .a4-table th {
+      background: #0f2547;
+      color: #fff;
+      font-weight: 700;
+    }
+    .a4-table tr.a4-sub th {
+      background: #dbeafe;
+      color: #0f2547;
+    }
+    .a4-table tr.a4-total td {
+      background: #e2e8f0;
+      font-weight: 700;
+    }
+    .a4-conformity {
+      margin-top: 12px;
+      font-size: 10.5px;
+      border: 1px solid #94a3b8;
+      padding: 8px 10px;
+      background: #f8fafc;
+    }
+    .a4-signatures {
+      margin-top: 38px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      text-align: center;
+      font-size: 10.5px;
+    }
+    .a4-sig-line {
+      border-top: 1px solid #000;
+      padding-top: 4px;
+      width: 78%;
+      margin: 0 auto;
+      font-weight: 700;
+    }
+
+    /* ================= MEDIA PRINT ================= */
+    @media print {
+      body {
+        background: #fff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      .no-print,
+      .topbar,
+      .container,
+      .modal-backdrop,
+      .toast {
+        display: none !important;
+      }
+
+      body.print-mode-a4 #print-a4-root {
+        display: block !important;
+      }
+
+      body.print-mode-ticket #print-ticket-root {
+        display: block !important;
+      }
+
+      body.print-mode-ticket .ticket-paper {
+        width: 72mm !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        color: #000000 !important;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+  <style id="dynamic-page-style"></style>
+</head>
+<body>
+
+  <!-- ================= BARRA SUPERIOR ================= -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Arqueo y Cuadre de Caja ApayMarket</h1>
+        <p>Agente KasNet · Western Union · Red Digital · Yape · Recargas Claro</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="date-selector-group">
+          <label for="dateSelector">Fecha:</label>
+          <select id="dateSelector" title="Seleccionar registro por fecha"></select>
+        </div>
+        <button class="btn btn-success" id="btnNewDay">+ Nuevo Día</button>
+        <button class="btn btn-light" id="btnPrintA4">🖨️ Imprimir A4</button>
+        <button class="btn btn-ticket" id="btnPreviewTicket">🧾 Imprimir Ticket</button>
+        <button class="btn btn-outline" id="btnExportCSV">📊 Excel (.csv)</button>
+        <button class="btn btn-danger-soft" id="btnDeleteDay" title="Eliminar este registro">🗑️</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= CONTENIDO PRINCIPAL ================= -->
+  <main class="container no-print">
+
+    <!-- DATOS DEL TURNO Y ENCARGADO -->
+    <section class="card">
+      <div class="card-body">
+        <div class="meta-grid">
+          <div class="field">
+            <label for="metaFechaDisplay">Fecha de Arqueo</label>
+            <input type="date" id="metaFechaDisplay" disabled />
+          </div>
+          <div class="field">
+            <label for="metaEncargado">Encargado de Caja</label>
+            <input type="text" id="metaEncargado" placeholder="Nombre del cajero/encargado" />
+          </div>
+          <div class="field">
+            <label for="metaTurno">Turno</label>
+            <select id="metaTurno">
+              <option value="Día Completo">Día Completo</option>
+              <option value="Mañana">Mañana</option>
+              <option value="Tarde">Tarde</option>
+              <option value="Noche">Noche</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="metaHora">Hora de Cierre</label>
+            <input type="time" id="metaHora" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TARJETAS KPI EN VIVO -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Saldo Inicial Total</div>
+        <div class="kpi-value" id="kpiInicial">S/ 0.00</div>
+        <div class="kpi-sub">Jalado del día anterior</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Efectivo Contado</div>
+        <div class="kpi-value" id="kpiEfectivo">S/ 0.00</div>
+        <div class="kpi-sub" id="kpiEfectivoDetalle">Billetes + Monedas</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Equivalente de Efectivo</div>
+        <div class="kpi-value" id="kpiEquiv">S/ 0.00</div>
+        <div class="kpi-sub">6 plataformas digitales</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">(-) Descuento Wester</div>
+        <div class="kpi-value" style="color: var(--amber);" id="kpiWester">S/ 0.00</div>
+        <div class="kpi-sub">Evita doble conteo</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Retiros / Gastos Netos</div>
+        <div class="kpi-value" id="kpiMovs">S/ 0.00</div>
+        <div class="kpi-sub" id="kpiMovsDetalle">Banco, gastos y reposiciones</div>
+      </div>
+      <div class="kpi-card kpi-result zero" id="kpiResultBox">
+        <div class="kpi-label" id="kpiResultLabel">CUADRADO</div>
+        <div class="kpi-value" id="kpiResultVal">S/ 0.00</div>
+        <div class="kpi-sub" id="kpiResultSub">Sin diferencia</div>
+      </div>
+    </section>
+
+    <!-- GRILLA PRINCIPAL -->
+    <div class="main-grid">
+
+      <!-- COLUMNA IZQUIERDA: EFECTIVO + EQUIVALENTE + RETIROS -->
+      <div class="stack">
+
+        <!-- 1. ARQUEO DE EFECTIVO -->
+        <section class="card">
+          <div class="card-header">
+            <span>1.- EFECTIVO (ARQUEO DE MONEDAS Y BILLETES)</span>
+            <span id="headerTotalEfectivo">S/ 0.00</span>
+          </div>
+          <div class="card-body">
+            <div class="cash-split">
+              <!-- MONEDAS -->
+              <table>
+                <thead>
+                  <tr><th colspan="3" class="table-subhead">MONEDAS</th></tr>
+                  <tr>
+                    <th>Valor</th>
+                    <th class="num">Cantidad</th>
+                    <th class="num">Total</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyMonedas"></tbody>
+                <tfoot>
+                  <tr class="total-row">
+                    <td colspan="2">Total Monedas</td>
+                    <td class="num" id="totalMonedas">S/ 0.00</td>
+                  </tr>
+                </tfoot>
+              </table>
+
+              <!-- BILLETES -->
+              <table>
+                <thead>
+                  <tr><th colspan="3" class="table-subhead">BILLETES</th></tr>
+                  <tr>
+                    <th>Valor</th>
+                    <th class="num">Cantidad</th>
+                    <th class="num">Total</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyBilletes"></tbody>
+                <tfoot>
+                  <tr class="total-row">
+                    <td colspan="2">Total Billetes</td>
+                    <td class="num" id="totalBilletes">S/ 0.00</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. EQUIVALENTE DE EFECTIVO Y WESTER -->
+        <section class="card">
+          <div class="card-header">
+            <span>2.- EQUIVALENTE DE EFECTIVO Y WESTERN UNION</span>
+            <span id="headerTotalEquiv">S/ 0.00</span>
+          </div>
+          <div class="card-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>Concepto / Plataforma</th>
+                  <th class="num">Saldo al Cierre (S/)</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyEquivalentes"></tbody>
+              <tfoot>
+                <tr class="total-row">
+                  <td>Total Equivalente de Efectivo</td>
+                  <td class="num" id="totalEquivalentes">S/ 0.00</td>
+                </tr>
+                <tr class="row-highlight-wester">
+                  <td>
+                    <strong>(-) WESTER (Western Union - Agua / Luz)</strong><br />
+                    <small style="font-weight:400;">Se resta del total bruto porque el efectivo ya fue contado arriba</small>
+                  </td>
+                  <td class="num">
+                    <input type="number" step="0.01" min="0" id="inputWester" class="input-cell wester" placeholder="0.00" />
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. RETIROS AL BANCO, GASTOS Y REPOSICIONES -->
+        <section class="card">
+          <div class="card-header">
+            <span>3.- RETIROS AL BANCO, GASTOS Y REPOSICIONES</span>
+            <span id="headerTotalMovs">S/ 0.00</span>
+          </div>
+          <div class="card-body">
+            <div class="mov-form">
+              <select id="movTipo">
+                <option value="retiro">Retiro / Dep. Banco (+)</option>
+                <option value="gasto">Gasto de Caja (+)</option>
+                <option value="reposicion">Reposición / Ingreso (-)</option>
+              </select>
+              <input type="text" id="movConcepto" placeholder="Ej. Depósito BCP, Almuerzo, Sencillo..." />
+              <input type="number" step="0.01" min="0" id="movMonto" placeholder="Monto S/" />
+              <button class="btn btn-primary" id="btnAddMov">+ Agregar</button>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Concepto</th>
+                  <th class="num">Monto</th>
+                  <th style="width: 36px;"></th>
+                </tr>
+              </thead>
+              <tbody id="tbodyMovimientos"></tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- COLUMNA DERECHA: CUADRO COMPARATIVO INICIAL VS FINAL -->
+      <div class="stack">
+        <section class="card">
+          <div class="card-header">
+            <span>4.- RESUMEN COMPARATIVO (INICIAL vs. FINAL)</span>
+            <button class="btn btn-outline" id="btnSyncPrev" style="padding:4px 9px; font-size:0.75rem;" title="Copiar saldos finales del día anterior como Inicial">
+              ↺ Jalar del día anterior
+            </button>
+          </div>
+          <div class="card-body">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rubro</th>
+                  <th class="num">INICIAL (Editable)</th>
+                  <th class="num">FINAL (Cierre)</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyComparativo"></tbody>
+              <tfoot>
+                <tr class="total-row">
+                  <td>TOTAL BRUTO</td>
+                  <td class="num" id="compTotalInicial">S/ 0.00</td>
+                  <td class="num" id="compTotalFinalBruto">S/ 0.00</td>
+                </tr>
+                <tr class="row-highlight-wester">
+                  <td colspan="2">(-) WESTER (Recaudación Servicios)</td>
+                  <td class="num" id="compWester">- S/ 0.00</td>
+                </tr>
+                <tr class="row-highlight-net">
+                  <td colspan="2">SUBTOTAL FINAL NETO</td>
+                  <td class="num" id="compFinalNeto">S/ 0.00</td>
+                </tr>
+                <tr>
+                  <td colspan="2">(+) Retiros al Banco y Gastos</td>
+                  <td class="num" id="compRetirosGastos">+ S/ 0.00</td>
+                </tr>
+                <tr>
+                  <td colspan="2">(-) Reposiciones / Inyecciones a Caja</td>
+                  <td class="num" id="compReposiciones">- S/ 0.00</td>
+                </tr>
+                <tr class="row-highlight-net">
+                  <td colspan="2">TOTAL FINAL JUSTIFICADO</td>
+                  <td class="num" id="compJustificado">S/ 0.00</td>
+                </tr>
+                <tr class="row-final-result zero" id="compResultRow">
+                  <td colspan="2" id="compResultText">RESULTADO (CUADRADO)</td>
+                  <td class="num" id="compResultVal">S/ 0.00</td>
+                </tr>
+              </tfoot>
+            </table>
+
+            <div class="field" style="margin-top: 14px;">
+              <label for="metaObservaciones">Observaciones del Día</label>
+              <textarea id="metaObservaciones" rows="3" placeholder="Ej. Se retiró efectivo para depósito en BCP, billetes observados, incidencias del turno..."></textarea>
+            </div>
+          </div>
+
+          <!-- BARRA DE RESPALDO JSON -->
+          <div class="backup-bar">
+            <span id="saveStatus">💾 Guardado automático activo</span>
+            <div class="backup-actions">
+              <button class="btn btn-secondary" id="btnExportBackup">⬇️ Guardar Respaldo (.json)</button>
+              <button class="btn btn-secondary" id="btnImportBackup">⬆️ Restaurar Respaldo</button>
+              <input type="file" id="fileImportBackup" accept=".json" style="display:none;" />
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ================= MODAL: NUEVO DÍA ================= -->
+  <div class="modal-backdrop no-print" id="modalNewDay">
+    <div class="modal">
+      <div class="modal-header">
+        <span>Crear Nuevo Registro Diario</span>
+        <button class="modal-close" data-close="modalNewDay">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="field" style="margin-bottom: 12px;">
+          <label for="newDayDate">Fecha del nuevo arqueo</label>
+          <input type="date" id="newDayDate" />
+        </div>
+        <label class="checkbox-inline" style="margin-bottom: 10px;">
+          <input type="checkbox" id="chkCarryOver" checked />
+          Jalar automáticamente los saldos finales del día anterior como Saldo Inicial
+        </label>
+        <p style="font-size: 0.8rem; color: var(--muted);">
+          Si la fecha elegida ya existe, simplemente se abrirá ese registro sin borrar datos.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close="modalNewDay">Cancelar</button>
+        <button class="btn btn-success" id="btnConfirmNewDay">Crear Registro</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: VISTA PREVIA TICKET 80MM ================= -->
+  <div class="modal-backdrop no-print" id="modalTicket">
+    <div class="modal" style="max-width: 440px;">
+      <div class="modal-header">
+        <span>Vista Previa — Ticket Térmico (80 x 298 mm)</span>
+        <button class="modal-close" data-close="modalTicket">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label class="checkbox-inline">
+          <input type="checkbox" id="chkTicketDetail" />
+          Incluir desglose por denominación de billetes y monedas
+        </label>
+        <div class="ticket-preview-wrap">
+          <div id="ticketPreviewContainer" class="ticket-paper"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close="modalTicket">Cerrar</button>
+        <button class="btn btn-ticket" id="btnConfirmPrintTicket">🖨️ Imprimir Ticket Ahora</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ZONAS DE IMPRESIÓN ================= -->
+  <div id="print-a4-root"></div>
+  <div id="print-ticket-root"></div>
+
+  <div class="toast no-print" id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "apaymarket_arqueo_caja_v1";
+
+      const MONEDAS = [0.10, 0.20, 0.50, 1.00, 2.00, 5.00];
+      const BILLETES = [10.00, 20.00, 50.00, 100.00, 200.00];
+      const EQUIVALENTES = [
+        { key: "kasnet", label: "KASNET" },
+        { key: "kasnetPos", label: "KASNET POS" },
+        { key: "rdRecaudo", label: "RED DIGITAL RECAUDO", short: "R.D. RECAUDO" },
+        { key: "rdRecarga", label: "RED DIGITAL RECARGA", short: "R.D. RECARGA" },
+        { key: "yape", label: "YAPE" },
+        { key: "claro", label: "RECARGAS CLARO" }
+      ];
+
+      const COMP_ROWS = [
+        { key: "billetes", label: "BILLETES" },
+        { key: "monedas", label: "MONEDAS" },
+        { key: "kasnet", label: "KASNET" },
+        { key: "kasnetPos", label: "KASNET POS" },
+        { key: "rdRecaudo", label: "R.D. RECAUDO" },
+        { key: "rdRecarga", label: "R.D. RECARGA" },
+        { key: "yape", label: "YAPE" },
+        { key: "claro", label: "RECARGAS CLARO" }
+      ];
+
+      let state = {
+        records: {},
+        currentDate: ""
+      };
+
+      // ================= UTILIDADES =================
+      function round2(n) {
+        return Math.round(((Number(n) || 0) + Number.EPSILON) * 100) / 100;
+      }
+
+      function numVal(v) {
+        const parsed = parseFloat(v);
+        return isNaN(parsed) ? 0 : parsed;
+      }
+
+      function formatMoney(n, showSign = false) {
+        const val = round2(n);
+        const absStr = Math.abs(val).toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+        if (val < 0) return `-S/ ${absStr}`;
+        if (showSign && val > 0) return `+S/ ${absStr}`;
+        return `S/ ${absStr}`;
+      }
+
+      function formatPlain(n) {
+        return round2(n).toLocaleString("en-US", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function formatDatePE(iso) {
+        if (!iso || !iso.includes("-")) return iso || "";
+        const [y, m, d] = iso.split("-");
+        return `${d}/${m}/${y}`;
+      }
+
+      function getTodayISO() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, "0");
+        const d = String(now.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function getCurrentTimeHHMM() {
+        const now = new Date();
+        return `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function createEmptyRecord(dateISO, prevRecord = null) {
+        const monedas = {};
+        MONEDAS.forEach(v => (monedas[v.toFixed(2)] = 0));
+        const billetes = {};
+        BILLETES.forEach(v => (billetes[v.toFixed(2)] = 0));
+
+        const equivalentes = {
+          kasnet: 0,
+          kasnetPos: 0,
+          rdRecaudo: 0,
+          rdRecarga: 0,
+          yape: 0,
+          claro: 0
+        };
+
+        let inicial = {
+          billetes: 0,
+          monedas: 0,
+          kasnet: 0,
+          kasnetPos: 0,
+          rdRecaudo: 0,
+          rdRecarga: 0,
+          yape: 0,
+          claro: 0
+        };
+
+        if (prevRecord) {
+          const prevCalc = computeRecord(prevRecord);
+          inicial = {
+            billetes: prevCalc.totalBilletes,
+            monedas: prevCalc.totalMonedas,
+            kasnet: round2(prevRecord.equivalentes.kasnet),
+            kasnetPos: round2(prevRecord.equivalentes.kasnetPos),
+            rdRecaudo: round2(prevRecord.equivalentes.rdRecaudo),
+            rdRecarga: round2(prevRecord.equivalentes.rdRecarga),
+            yape: round2(prevRecord.equivalentes.yape),
+            claro: round2(prevRecord.equivalentes.claro)
+          };
+        }
+
+        return {
+          date: dateISO,
+          encargado: prevRecord ? (prevRecord.encargado || "") : "",
+          turno: "Día Completo",
+          hora: getCurrentTimeHHMM(),
+          monedas,
+          billetes,
+          equivalentes,
+          wester: 0,
+          inicial,
+          movimientos: [],
+          observaciones: ""
+        };
+      }
+
+      function createSampleRecord() {
+        const dateISO = getTodayISO();
+        const rec = createEmptyRecord(dateISO);
+        rec.encargado = "Encargado de Turno";
+        rec.turno = "Día Completo";
+        rec.monedas = {
+          "0.10": 142,
+          "0.20": 130,
+          "0.50": 46,
+          "1.00": 16,
+          "2.00": 49,
+          "5.00": 26
+        };
+        rec.billetes = {
+          "10.00": 45,
+          "20.00": 31,
+          "50.00": 15,
+          "100.00": 38,
+          "200.00": 0
+        };
+        rec.equivalentes = {
+          kasnet: 862.89,
+          kasnetPos: 547.04,
+          rdRecaudo: 1.40,
+          rdRecarga: 28.55,
+          yape: 36.57,
+          claro: 134.00
+        };
+        rec.inicial = {
+          billetes: 5620.00,
+          monedas: 307.20,
+          kasnet: 862.89,
+          kasnetPos: 547.04,
+          rdRecaudo: 1.40,
+          rdRecarga: 28.55,
+          yape: 36.57,
+          claro: 134.00
+        };
+        rec.wester = 0;
+        rec.observaciones = "Registro de ejemplo inicial. Puedes editar los montos o crear un '+ Nuevo Día'.";
+        return rec;
+      }
+
+      // ================= CÁLCULOS =================
+      function computeRecord(rec) {
+        let totalMonedas = 0;
+        MONEDAS.forEach(v => {
+          const qty = Math.max(0, parseInt(rec.monedas[v.toFixed(2)] || 0, 10) || 0);
+          totalMonedas = round2(totalMonedas + round2(qty * v));
+        });
+
+        let totalBilletes = 0;
+        BILLETES.forEach(v => {
+          const qty = Math.max(0, parseInt(rec.billetes[v.toFixed(2)] || 0, 10) || 0);
+          totalBilletes = round2(totalBilletes + round2(qty * v));
+        });
+
+        const totalEfectivo = round2(totalMonedas + totalBilletes);
+
+        let totalEquivalentes = 0;
+        EQUIVALENTES.forEach(item => {
+          totalEquivalentes = round2(totalEquivalentes + numVal(rec.equivalentes[item.key]));
+        });
+
+        const totalFinalBruto = round2(totalEfectivo + totalEquivalentes);
+        const wester = round2(numVal(rec.wester));
+        const totalFinalNeto = round2(totalFinalBruto - wester);
+
+        let totalInicial = 0;
+        COMP_ROWS.forEach(r => {
+          totalInicial = round2(totalInicial + numVal(rec.inicial[r.key]));
+        });
+
+        let totalRetiros = 0;
+        let totalGastos = 0;
+        let totalReposiciones = 0;
+        (rec.movimientos || []).forEach(m => {
+          const monto = round2(numVal(m.monto));
+          if (m.tipo === "retiro") totalRetiros = round2(totalRetiros + monto);
+          else if (m.tipo === "gasto") totalGastos = round2(totalGastos + monto);
+          else if (m.tipo === "reposicion") totalReposiciones = round2(totalReposiciones + monto);
+        });
+
+        const totalRetirosYGastos = round2(totalRetiros + totalGastos);
+        const totalJustificado = round2(totalFinalNeto + totalRetirosYGastos - totalReposiciones);
+        const resultado = round2(totalJustificado - totalInicial);
+
+        return {
+          totalMonedas,
+          totalBilletes,
+          totalEfectivo,
+          totalEquivalentes,
+          totalFinalBruto,
+          wester,
+          totalFinalNeto,
+          totalInicial,
+          totalRetiros,
+          totalGastos,
+          totalRetirosYGastos,
+          totalReposiciones,
+          totalJustificado,
+          resultado
+        };
+      }
+
+      // ================= PERSISTENCIA =================
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          const now = new Date();
+          const hhmmss = now.toTimeString().slice(0, 8);
+          document.getElementById("saveStatus").textContent = `💾 Guardado automáticamente (${hhmmss})`;
+        } catch (err) {
+          console.error(err);
+          showToast("⚠️ No se pudo guardar en localStorage");
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.records && Object.keys(parsed.records).length > 0) {
+              state = parsed;
+              if (!state.records[state.currentDate]) {
+                state.currentDate = getSortedDates()[0];
+              }
+              return;
+            }
+          }
+        } catch (err) {
+          console.error(err);
+        }
+        const sample = createSampleRecord();
+        state.records[sample.date] = sample;
+        state.currentDate = sample.date;
+        saveState();
+      }
+
+      function getSortedDates() {
+        return Object.keys(state.records).sort((a, b) => b.localeCompare(a));
+      }
+
+      function getPreviousRecord(targetDate) {
+        const prevDates = Object.keys(state.records)
+          .filter(d => d < targetDate)
+          .sort((a, b) => b.localeCompare(a));
+        if (prevDates.length > 0) return state.records[prevDates[0]];
+        const all = getSortedDates().filter(d => d !== targetDate);
+        return all.length > 0 ? state.records[all[0]] : null;
+      }
+
+      function getCurrentRecord() {
+        return state.records[state.currentDate];
+      }
+
+      // ================= RENDERIZADO DE INTERFAZ =================
+      function renderDateSelector() {
+        const sel = document.getElementById("dateSelector");
+        const dates = getSortedDates();
+        sel.innerHTML = "";
+        dates.forEach(d => {
+          const opt = document.createElement("option");
+          opt.value = d;
+          const rec = state.records[d];
+          const calc = computeRecord(rec);
+          opt.textContent = `${formatDatePE(d)}  (${formatMoney(calc.totalFinalNeto)})`;
+          if (d === state.currentDate) opt.selected = true;
+          sel.appendChild(opt);
+        });
+      }
+
+      function buildStaticTables() {
+        // Monedas
+        const tbM = document.getElementById("tbodyMonedas");
+        tbM.innerHTML = MONEDAS.map((v, i) => `
+          <tr>
+            <td><strong>S/ ${v.toFixed(2)}</strong></td>
+            <td class="num">
+              <input type="number" min="0" step="1" class="input-cell cash-input"
+                data-group="monedas" data-denom="${v.toFixed(2)}" data-idx="m-${i}" placeholder="0" />
+            </td>
+            <td class="num" id="sub-monedas-${v.toFixed(2)}">S/ 0.00</td>
+          </tr>
+        `).join("");
+
+        // Billetes
+        const tbB = document.getElementById("tbodyBilletes");
+        tbB.innerHTML = BILLETES.map((v, i) => `
+          <tr>
+            <td><strong>S/ ${v.toFixed(2)}</strong></td>
+            <td class="num">
+              <input type="number" min="0" step="1" class="input-cell cash-input"
+                data-group="billetes" data-denom="${v.toFixed(2)}" data-idx="b-${i}" placeholder="0" />
+            </td>
+            <td class="num" id="sub-billetes-${v.toFixed(2)}">S/ 0.00</td>
+          </tr>
+        `).join("");
+
+        // Equivalentes
+        const tbE = document.getElementById("tbodyEquivalentes");
+        tbE.innerHTML = EQUIVALENTES.map(item => `
+          <tr>
+            <td><strong>${item.label}</strong></td>
+            <td class="num">
+              <input type="number" step="0.01" min="0" class="input-cell equiv-input"
+                data-key="${item.key}" placeholder="0.00" />
+            </td>
+          </tr>
+        `).join("");
+
+        // Comparativo
+        const tbC = document.getElementById("tbodyComparativo");
+        tbC.innerHTML = COMP_ROWS.map(r => `
+          <tr>
+            <td><strong>${r.label}</strong></td>
+            <td class="num">
+              <input type="number" step="0.01" min="0" class="input-cell init-input"
+                data-key="${r.key}" placeholder="0.00" />
+            </td>
+            <td class="num" id="comp-final-${r.key}">S/ 0.00</td>
+          </tr>
+        `).join("");
+
+        attachTableListeners();
+      }
+
+      function attachTableListeners() {
+        const cashInputs = Array.from(document.querySelectorAll(".cash-input"));
+        cashInputs.forEach((inp, idx) => {
+          inp.addEventListener("input", () => {
+            const rec = getCurrentRecord();
+            const group = inp.dataset.group;
+            const denom = inp.dataset.denom;
+            rec[group][denom] = Math.max(0, parseInt(inp.value || "0", 10) || 0);
+            updateCalculationsUI();
+            saveState();
+          });
+          inp.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              const next = cashInputs[idx + 1];
+              if (next) { next.focus(); next.select(); }
+            }
+          });
+          inp.addEventListener("focus", () => inp.select());
+        });
+
+        document.querySelectorAll(".equiv-input").forEach(inp => {
+          inp.addEventListener("input", () => {
+            const rec = getCurrentRecord();
+            rec.equivalentes[inp.dataset.key] = round2(numVal(inp.value));
+            updateCalculationsUI();
+            saveState();
+          });
+          inp.addEventListener("focus", () => inp.select());
+        });
+
+        document.querySelectorAll(".init-input").forEach(inp => {
+          inp.addEventListener("input", () => {
+            const rec = getCurrentRecord();
+            rec.inicial[inp.dataset.key] = round2(numVal(inp.value));
+            updateCalculationsUI();
+            saveState();
+          });
+          inp.addEventListener("focus", () => inp.select());
+        });
+      }
+
+      function populateFormFromRecord() {
+        const rec = getCurrentRecord();
+        if (!rec) return;
+
+        document.getElementById("metaFechaDisplay").value = rec.date;
+        document.getElementById("metaEncargado").value = rec.encargado || "";
+        document.getElementById("metaTurno").value = rec.turno || "Día Completo";
+        document.getElementById("metaHora").value = rec.hora || getCurrentTimeHHMM();
+        document.getElementById("metaObservaciones").value = rec.observaciones || "";
+        document.getElementById("inputWester").value = rec.wester ? rec.wester : "";
+
+        document.querySelectorAll(".cash-input").forEach(inp => {
+          const val = rec[inp.dataset.group][inp.dataset.denom] || 0;
+          inp.value = val === 0 ? "" : val;
+        });
+
+        document.querySelectorAll(".equiv-input").forEach(inp => {
+          const val = rec.equivalentes[inp.dataset.key] || 0;
+          inp.value = val === 0 ? "" : val;
+        });
+
+        document.querySelectorAll(".init-input").forEach(inp => {
+          const val = rec.inicial[inp.dataset.key] || 0;
+          inp.value = val === 0 ? "" : val;
+        });
+
+        renderMovimientos();
+        updateCalculationsUI();
+      }
+
+      function renderMovimientos() {
+        const rec = getCurrentRecord();
+        const tb = document.getElementById("tbodyMovimientos");
+        const list = rec.movimientos || [];
+
+        if (list.length === 0) {
+          tb.innerHTML = `<tr><td colspan="4" class="empty-msg">Sin retiros al banco, gastos ni reposiciones registrados.</td></tr>`;
+          return;
+        }
+
+        const badgeMap = {
+          retiro: `<span class="badge badge-retiro">Dep. Banco</span>`,
+          gasto: `<span class="badge badge-gasto">Gasto</span>`,
+          reposicion: `<span class="badge badge-reposicion">Reposición</span>`
+        };
+
+        tb.innerHTML = list.map((m, idx) => `
+          <tr>
+            <td>${badgeMap[m.tipo] || m.tipo}</td>
+            <td>${escapeHtml(m.concepto)}</td>
+            <td class="num"><strong>${m.tipo === "reposicion" ? "-" : "+"}${formatMoney(m.monto)}</strong></td>
+            <td class="num">
+              <button class="btn-icon-del" data-del-mov="${idx}" title="Eliminar">&times;</button>
+            </td>
+          </tr>
+        `).join("");
+
+        tb.querySelectorAll("[data-del-mov]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.dataset.delMov, 10);
+            rec.movimientos.splice(idx, 1);
+            renderMovimientos();
+            updateCalculationsUI();
+            saveState();
+          });
+        });
+      }
+
+      function updateCalculationsUI() {
+        const rec = getCurrentRecord();
+        if (!rec) return;
+        const c = computeRecord(rec);
+
+        // Subtotales monedas
+        MONEDAS.forEach(v => {
+          const key = v.toFixed(2);
+          const qty = Math.max(0, parseInt(rec.monedas[key] || 0, 10) || 0);
+          document.getElementById(`sub-monedas-${key}`).textContent = formatMoney(qty * v);
+        });
+        document.getElementById("totalMonedas").textContent = formatMoney(c.totalMonedas);
+
+        // Subtotales billetes
+        BILLETES.forEach(v => {
+          const key = v.toFixed(2);
+          const qty = Math.max(0, parseInt(rec.billetes[key] || 0, 10) || 0);
+          document.getElementById(`sub-billetes-${key}`).textContent = formatMoney(qty * v);
+        });
+        document.getElementById("totalBilletes").textContent = formatMoney(c.totalBilletes);
+
+        // Headers
+        document.getElementById("headerTotalEfectivo").textContent = formatMoney(c.totalEfectivo);
+        document.getElementById("totalEquivalentes").textContent = formatMoney(c.totalEquivalentes);
+        document.getElementById("headerTotalEquiv").textContent = formatMoney(c.totalEquivalentes);
+
+        const netMovs = round2(c.totalRetirosYGastos - c.totalReposiciones);
+        document.getElementById("headerTotalMovs").textContent = formatMoney(netMovs, true);
+
+        // Comparativo columna FINAL
+        document.getElementById("comp-final-billetes").textContent = formatMoney(c.totalBilletes);
+        document.getElementById("comp-final-monedas").textContent = formatMoney(c.totalMonedas);
+        EQUIVALENTES.forEach(eq => {
+          document.getElementById(`comp-final-${eq.key}`).textContent = formatMoney(rec.equivalentes[eq.key]);
+        });
+
+        document.getElementById("compTotalInicial").textContent = formatMoney(c.totalInicial);
+        document.getElementById("compTotalFinalBruto").textContent = formatMoney(c.totalFinalBruto);
+        document.getElementById("compWester").textContent = `- ${formatMoney(c.wester)}`;
+        document.getElementById("compFinalNeto").textContent = formatMoney(c.totalFinalNeto);
+        document.getElementById("compRetirosGastos").textContent = `+ ${formatMoney(c.totalRetirosYGastos)}`;
+        document.getElementById("compReposiciones").textContent = `- ${formatMoney(c.totalReposiciones)}`;
+        document.getElementById("compJustificado").textContent = formatMoney(c.totalJustificado);
+
+        // KPIs
+        document.getElementById("kpiInicial").textContent = formatMoney(c.totalInicial);
+        document.getElementById("kpiEfectivo").textContent = formatMoney(c.totalEfectivo);
+        document.getElementById("kpiEfectivoDetalle").textContent = `Bill: ${formatPlain(c.totalBilletes)} · Mon: ${formatPlain(c.totalMonedas)}`;
+        document.getElementById("kpiEquiv").textContent = formatMoney(c.totalEquivalentes);
+        document.getElementById("kpiWester").textContent = formatMoney(c.wester);
+        document.getElementById("kpiMovs").textContent = formatMoney(netMovs, true);
+        document.getElementById("kpiMovsDetalle").textContent = `Ret/Gas: ${formatPlain(c.totalRetirosYGastos)} · Rep: ${formatPlain(c.totalReposiciones)}`;
+
+        // Estado del Resultado
+        const kpiBox = document.getElementById("kpiResultBox");
+        const kpiLbl = document.getElementById("kpiResultLabel");
+        const kpiVal = document.getElementById("kpiResultVal");
+        const kpiSub = document.getElementById("kpiResultSub");
+
+        const compRow = document.getElementById("compResultRow");
+        const compTxt = document.getElementById("compResultText");
+        const compVal = document.getElementById("compResultVal");
+
+        kpiBox.className = "kpi-card kpi-result";
+        compRow.className = "row-final-result";
+
+        if (c.resultado > 0) {
+          kpiBox.classList.add("positive");
+          compRow.classList.add("pos");
+          kpiLbl.textContent = "GANANCIA / COMISIONES";
+          kpiSub.textContent = "Saldo a favor del día";
+          compTxt.textContent = "GANANCIA / COMISIONES (+)";
+          kpiVal.textContent = formatMoney(c.resultado, true);
+          compVal.textContent = formatMoney(c.resultado, true);
+        } else if (c.resultado < 0) {
+          kpiBox.classList.add("negative");
+          compRow.classList.add("neg");
+          kpiLbl.textContent = "FALTANTE EN CAJA";
+          kpiSub.textContent = "Revisar conteo o retiros";
+          compTxt.textContent = "FALTANTE EN CAJA (-)";
+          kpiVal.textContent = formatMoney(c.resultado);
+          compVal.textContent = formatMoney(c.resultado);
+        } else {
+          kpiBox.classList.add("zero");
+          compRow.classList.add("zero");
+          kpiLbl.textContent = "CAJA CUADRADA";
+          kpiSub.textContent = "Diferencia cero";
+          compTxt.textContent = "CAJA CUADRADA (0.00)";
+          kpiVal.textContent = "S/ 0.00";
+          compVal.textContent = "S/ 0.00";
+        }
+
+        // Actualizar texto en el selector de fecha sin perder selección
+        const sel = document.getElementById("dateSelector");
+        const activeOpt = sel.querySelector(`option[value="${rec.date}"]`);
+        if (activeOpt) {
+          activeOpt.textContent = `${formatDatePE(rec.date)}  (${formatMoney(c.totalFinalNeto)})`;
+        }
+      }
+
+      // ================= GENERADOR DE TICKET 80MM =================
+      function buildTicketHTML(includeDenoms) {
+        const rec = getCurrentRecord();
+        const c = computeRecord(rec);
+
+        const row = (left, right, bold = false) => `
+          <div class="tk-row ${bold ? "tk-bold" : ""}">
+            <span>${escapeHtml(left)}</span>
+            <span>${escapeHtml(right)}</span>
+          </div>
+        `;
+
+        let denomHTML = "";
+        if (includeDenoms) {
+          const billLines = BILLETES
+            .map(v => ({ v, q: parseInt(rec.billetes[v.toFixed(2)] || 0, 10) || 0 }))
+            .filter(x => x.q > 0)
+            .map(x => row(`  S/${x.v.toFixed(2)} x ${x.q}`, formatMoney(x.v * x.q)))
+            .join("");
+
+          const coinLines = MONEDAS
+            .map(v => ({ v, q: parseInt(rec.monedas[v.toFixed(2)] || 0, 10) || 0 }))
+            .filter(x => x.q > 0)
+            .map(x => row(`  S/${x.v.toFixed(2)} x ${x.q}`, formatMoney(x.v * x.q)))
+            .join("");
+
+          if (billLines || coinLines) {
+            denomHTML = `
+              <div class="tk-sep"></div>
+              <div class="tk-section">DETALLE EFECTIVO</div>
+              ${billLines}
+              ${coinLines}
+            `;
+          }
+        }
+
+        const equivLines = EQUIVALENTES.map(eq =>
+          row(eq.short || eq.label, formatMoney(rec.equivalentes[eq.key]))
+        ).join("");
+
+        let movsHTML = "";
+        if (rec.movimientos && rec.movimientos.length > 0) {
+          const tipoPrefix = { retiro: "[BANCO]", gasto: "[GASTO]", reposicion: "[REPOS]" };
+          const movLines = rec.movimientos.map(m => {
+            const sign = m.tipo === "reposicion" ? "-" : "+";
+            return row(`${tipoPrefix[m.tipo] || ""} ${m.concepto}`, `${sign}${formatMoney(m.monto)}`);
+          }).join("");
+          movsHTML = `
+            <div class="tk-sep"></div>
+            <div class="tk-section">RETIROS / GASTOS / REPOS.</div>
+            ${movLines}
+          `;
+        }
+
+        let resultLabel = "CAJA CUADRADA";
+        let resultAmt = "S/ 0.00";
+        if (c.resultado > 0) {
+          resultLabel = "GANANCIA / COMISION";
+          resultAmt = formatMoney(c.resultado, true);
+        } else if (c.resultado < 0) {
+          resultLabel = "FALTANTE EN CAJA";
+          resultAmt = formatMoney(c.resultado);
+        }
+
+        const obsHTML = rec.observaciones && rec.observaciones.trim()
+          ? `<div class="tk-sep"></div>
+             <div class="tk-section">OBSERVACIONES</div>
+             <div style="font-size:10.5px; word-break:break-word;">${escapeHtml(rec.observaciones.trim())}</div>`
+          : "";
+
+        return `
+          <div class="tk-center">
+            <div class="tk-title">APAYMARKET</div>
+            <div class="tk-subtitle">ARQUEO Y CUADRE DE CAJA</div>
+          </div>
+          <div class="tk-sep-solid"></div>
+          ${row("Fecha:", formatDatePE(rec.date))}
+          ${row("Hora Cierre:", rec.hora || getCurrentTimeHHMM())}
+          ${row("Turno:", rec.turno || "Día Completo")}
+          ${row("Encargado:", rec.encargado || "Sin especificar")}
+          <div class="tk-sep"></div>
+
+          <div class="tk-section">EFECTIVO (CIERRE)</div>
+          ${row("Billetes", formatMoney(c.totalBilletes))}
+          ${row("Monedas", formatMoney(c.totalMonedas))}
+          ${row("SUBTOTAL EFECTIVO", formatMoney(c.totalEfectivo), true)}
+          ${denomHTML}
+
+          <div class="tk-sep"></div>
+          <div class="tk-section">EQUIVALENTE DE EFECTIVO</div>
+          ${equivLines}
+          ${row("SUBTOTAL EQUIV.", formatMoney(c.totalEquivalentes), true)}
+          ${movsHTML}
+
+          <div class="tk-sep-solid"></div>
+          <div class="tk-section">RESUMEN DEL CUADRE</div>
+          ${row("Total Bruto Final", formatMoney(c.totalFinalBruto))}
+          ${row("(-) Wester", `-${formatMoney(c.wester)}`)}
+          ${row("FINAL NETO", formatMoney(c.totalFinalNeto), true)}
+          ${c.totalRetirosYGastos > 0 ? row("(+) Retiros/Gastos", `+${formatMoney(c.totalRetirosYGastos)}`) : ""}
+          ${c.totalReposiciones > 0 ? row("(-) Reposiciones", `-${formatMoney(c.totalReposiciones)}`) : ""}
+          ${row("Total Justificado", formatMoney(c.totalJustificado))}
+          ${row("Saldo Inicial", formatMoney(c.totalInicial))}
+
+          <div class="tk-result-box">
+            ${row(resultLabel, resultAmt, true)}
+          </div>
+
+          ${obsHTML}
+
+          <div class="tk-sep"></div>
+          <div class="tk-center" style="font-size:10px; margin-top:4px;">
+            Se finaliza el arqueo de caja con un Final Neto de ${formatMoney(c.totalFinalNeto)}.
+          </div>
+
+          <div class="tk-sign">
+            <div class="tk-sign-line"></div>
+            <div class="tk-bold">Encargado de Caja</div>
+            <div style="font-size:10px;">${escapeHtml(rec.encargado || "")}</div>
+          </div>
+
+          <div class="tk-sign">
+            <div class="tk-sign-line"></div>
+            <div class="tk-bold">Auditor / Supervisor</div>
+          </div>
+          <div style="height:10mm;"></div>
+        `;
+      }
+
+      // ================= GENERADOR DE HOJA A4 =================
+      function buildA4HTML() {
+        const rec = getCurrentRecord();
+        const c = computeRecord(rec);
+
+        const monedasRows = MONEDAS.map(v => {
+          const q = parseInt(rec.monedas[v.toFixed(2)] || 0, 10) || 0;
+          return `<tr>
+            <td class="num">S/ ${v.toFixed(2)}</td>
+            <td class="num">${q}</td>
+            <td class="num">${formatPlain(q * v)}</td>
+          </tr>`;
+        }).join("");
+
+        const billetesRows = BILLETES.map(v => {
+          const q = parseInt(rec.billetes[v.toFixed(2)] || 0, 10) || 0;
+          return `<tr>
+            <td class="num">S/ ${v.toFixed(2)}</td>
+            <td class="num">${q}</td>
+            <td class="num">${formatPlain(q * v)}</td>
+          </tr>`;
+        }).join("");
+
+        const equivRows = EQUIVALENTES.map(eq => `
+          <tr>
+            <td>${eq.label}</td>
+            <td class="num">${formatMoney(rec.equivalentes[eq.key])}</td>
+          </tr>
+        `).join("");
+
+        const movRows = (rec.movimientos && rec.movimientos.length > 0)
+          ? rec.movimientos.map(m => {
+              const lbl = m.tipo === "retiro" ? "Depósito Banco" : (m.tipo === "gasto" ? "Gasto" : "Reposición");
+              const sign = m.tipo === "reposicion" ? "-" : "+";
+              return `<tr>
+                <td>${lbl}</td>
+                <td>${escapeHtml(m.concepto)}</td>
+                <td class="num">${sign}${formatMoney(m.monto)}</td>
+              </tr>`;
+            }).join("")
+          : `<tr><td colspan="3" style="text-align:center; color:#64748b;">Sin movimientos registrados</td></tr>`;
+
+        const compRowsHTML = COMP_ROWS.map(r => {
+          let finalVal = 0;
+          if (r.key === "billetes") finalVal = c.totalBilletes;
+          else if (r.key === "monedas") finalVal = c.totalMonedas;
+          else finalVal = numVal(rec.equivalentes[r.key]);
+          return `<tr>
+            <td><strong>${r.label}</strong></td>
+            <td class="num">${formatPlain(rec.inicial[r.key])}</td>
+            <td class="num">${formatPlain(finalVal)}</td>
+          </tr>`;
+        }).join("");
+
+        let resText = "CAJA CUADRADA";
+        let resColor = "#1e40af";
+        if (c.resultado > 0) { resText = "GANANCIA / COMISIONES (+)"; resColor = "#15803d"; }
+        else if (c.resultado < 0) { resText = "FALTANTE EN CAJA (-)"; resColor = "#b91c1c"; }
+
+        return `
+          <div class="a4-sheet">
+            <div class="a4-header">
+              <div>
+                <h2>ARQUEO Y CUADRE DE CAJA APAYMARKET</h2>
+                <div style="font-size:10px; color:#475569;">Agente KasNet · Western Union · Red Digital · Yape · Recargas Claro</div>
+              </div>
+              <div style="text-align:right; font-size:10px;">
+                <strong>Documento de Control Diario</strong><br />
+                Fecha: ${formatDatePE(rec.date)}
+              </div>
+            </div>
+
+            <div class="a4-meta">
+              <div><strong>Fecha:</strong><br />${formatDatePE(rec.date)}</div>
+              <div><strong>Hora de Cierre:</strong><br />${rec.hora || getCurrentTimeHHMM()}</div>
+              <div><strong>Encargado de Caja:</strong><br />${escapeHtml(rec.encargado || "—")}</div>
+              <div><strong>Turno:</strong><br />${escapeHtml(rec.turno || "Día Completo")}</div>
+            </div>
+
+            <div class="a4-grid-2">
+              <table class="a4-table">
+                <thead>
+                  <tr><th colspan="3">MONEDAS</th></tr>
+                  <tr class="a4-sub"><th class="num">Valor</th><th class="num">Cantidad</th><th class="num">Total (S/)</th></tr>
+                </thead>
+                <tbody>${monedasRows}</tbody>
+                <tfoot>
+                  <tr class="a4-total"><td colspan="2">Total Monedas</td><td class="num">${formatMoney(c.totalMonedas)}</td></tr>
+                </tfoot>
+              </table>
+
+              <table class="a4-table">
+                <thead>
+                  <tr><th colspan="3">BILLETES</th></tr>
+                  <tr class="a4-sub"><th class="num">Valor</th><th class="num">Cantidad</th><th class="num">Total (S/)</th></tr>
+                </thead>
+                <tbody>
+                  ${billetesRows}
+                  <tr><td colspan="3" style="border:none; height:18px;"></td></tr>
+                </tbody>
+                <tfoot>
+                  <tr class="a4-total"><td colspan="2">Total Billetes</td><td class="num">${formatMoney(c.totalBilletes)}</td></tr>
+                  <tr class="a4-total"><td colspan="2">TOTAL EFECTIVO</td><td class="num">${formatMoney(c.totalEfectivo)}</td></tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <div class="a4-grid-2">
+              <div>
+                <table class="a4-table" style="margin-bottom:10px;">
+                  <thead>
+                    <tr><th colspan="2">EQUIVALENTE DE EFECTIVO</th></tr>
+                  </thead>
+                  <tbody>${equivRows}</tbody>
+                  <tfoot>
+                    <tr class="a4-total"><td>Total Equivalente</td><td class="num">${formatMoney(c.totalEquivalentes)}</td></tr>
+                  </tfoot>
+                </table>
+
+                <table class="a4-table">
+                  <thead>
+                    <tr><th colspan="3">RETIROS AL BANCO, GASTOS Y REPOSICIONES</th></tr>
+                    <tr class="a4-sub"><th>Tipo</th><th>Concepto</th><th class="num">Monto</th></tr>
+                  </thead>
+                  <tbody>${movRows}</tbody>
+                </table>
+              </div>
+
+              <table class="a4-table">
+                <thead>
+                  <tr><th colspan="3">RESUMEN COMPARATIVO (INICIAL vs. FINAL)</th></tr>
+                  <tr class="a4-sub"><th>Rubro</th><th class="num">INICIAL</th><th class="num">FINAL</th></tr>
+                </thead>
+                <tbody>${compRowsHTML}</tbody>
+                <tfoot>
+                  <tr class="a4-total">
+                    <td>TOTAL BRUTO</td>
+                    <td class="num">${formatMoney(c.totalInicial)}</td>
+                    <td class="num">${formatMoney(c.totalFinalBruto)}</td>
+                  </tr>
+                  <tr>
+                    <td colspan="2">(-) WESTER (Recaudación Servicios)</td>
+                    <td class="num">-${formatMoney(c.wester)}</td>
+                  </tr>
+                  <tr class="a4-total">
+                    <td colspan="2">SUBTOTAL FINAL NETO</td>
+                    <td class="num">${formatMoney(c.totalFinalNeto)}</td>
+                  </tr>
+                  <tr>
+                    <td colspan="2">(+) Retiros al Banco y Gastos</td>
+                    <td class="num">+${formatMoney(c.totalRetirosYGastos)}</td>
+                  </tr>
+                  <tr>
+                    <td colspan="2">(-) Reposiciones / Inyecciones</td>
+                    <td class="num">-${formatMoney(c.totalReposiciones)}</td>
+                  </tr>
+                  <tr class="a4-total">
+                    <td colspan="2">TOTAL FINAL JUSTIFICADO</td>
+                    <td class="num">${formatMoney(c.totalJustificado)}</td>
+                  </tr>
+                  <tr style="background:#f8fafc; font-weight:700; color:${resColor};">
+                    <td colspan="2">${resText}</td>
+                    <td class="num">${formatMoney(c.resultado, true)}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            ${rec.observaciones && rec.observaciones.trim() ? `
+              <div style="border:1px solid #94a3b8; padding:6px 8px; margin-bottom:8px; font-size:10px;">
+                <strong>Observaciones:</strong> ${escapeHtml(rec.observaciones.trim())}
+              </div>
+            ` : ""}
+
+            <div class="a4-conformity">
+              Se finaliza el presente arqueo de caja de <strong>ApayMarket</strong> correspondiente al día <strong>${formatDatePE(rec.date)}</strong> (Turno: ${escapeHtml(rec.turno || "Día Completo")}) con un total final neto de <strong>${formatMoney(c.totalFinalNeto)}</strong> Nuevos Soles y resultado de cuadre de <strong>${formatMoney(c.resultado, true)}</strong>, procediendo a firmar en señal de conformidad.
+            </div>
+
+            <div class="a4-signatures">
+              <div>
+                <div class="a4-sig-line">Encargado de Caja</div>
+                <div style="font-size:10px; margin-top:2px;">${escapeHtml(rec.encargado || "")}</div>
+              </div>
+              <div>
+                <div class="a4-sig-line">Auditor / Supervisor</div>
+                <div style="font-size:10px; margin-top:2px;">ApayMarket</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // ================= CONTROL DE IMPRESIÓN DUAL =================
+      function triggerPrint(mode) {
+        const pageStyle = document.getElementById("dynamic-page-style");
+        document.body.classList.remove("print-mode-a4", "print-mode-ticket");
+
+        if (mode === "a4") {
+          document.getElementById("print-a4-root").innerHTML = buildA4HTML();
+          pageStyle.textContent = "@page { size: A4 portrait; margin: 10mm; }";
+          document.body.classList.add("print-mode-a4");
+        } else {
+          const includeDenoms = document.getElementById("chkTicketDetail").checked;
+          document.getElementById("print-ticket-root").innerHTML =
+            `<div class="ticket-paper">${buildTicketHTML(includeDenoms)}</div>`;
+          pageStyle.textContent = "@page { size: 80mm 298mm; margin: 2mm 3mm; }";
+          document.body.classList.add("print-mode-ticket");
+        }
+
+        setTimeout(() => {
+          window.print();
+        }, 120);
+      }
+
+      window.addEventListener("afterprint", () => {
+        document.body.classList.remove("print-mode-a4", "print-mode-ticket");
+      });
+
+      // ================= EXPORTAR CSV =================
+      function exportCurrentDayCSV() {
+        const rec = getCurrentRecord();
+        const c = computeRecord(rec);
+        const rows = [
+          ["ARQUEO Y CUADRE DE CAJA APAYMARKET"],
+          ["Fecha", formatDatePE(rec.date), "Hora Cierre", rec.hora || ""],
+          ["Encargado", rec.encargado || "", "Turno", rec.turno || ""],
+          [],
+          ["RUBRO", "INICIAL (S/)", "FINAL (S/)"],
+          ["BILLETES", rec.inicial.billetes, c.totalBilletes],
+          ["MONEDAS", rec.inicial.monedas, c.totalMonedas],
+          ["KASNET", rec.inicial.kasnet, rec.equivalentes.kasnet],
+          ["KASNET POS", rec.inicial.kasnetPos, rec.equivalentes.kasnetPos],
+          ["R.D. RECAUDO", rec.inicial.rdRecaudo, rec.equivalentes.rdRecaudo],
+          ["R.D. RECARGA", rec.inicial.rdRecarga, rec.equivalentes.rdRecarga],
+          ["YAPE", rec.inicial.yape, rec.equivalentes.yape],
+          ["RECARGAS CLARO", rec.inicial.claro, rec.equivalentes.claro],
+          ["TOTAL BRUTO", c.totalInicial, c.totalFinalBruto],
+          ["(-) WESTER", "", -c.wester],
+          ["SUBTOTAL FINAL NETO", "", c.totalFinalNeto],
+          ["(+) RETIROS Y GASTOS", "", c.totalRetirosYGastos],
+          ["(-) REPOSICIONES", "", -c.totalReposiciones],
+          ["TOTAL JUSTIFICADO", "", c.totalJustificado],
+          ["RESULTADO DEL DIA", "", c.resultado],
+          [],
+          ["MOVIMIENTOS DEL DIA", "TIPO", "MONTO (S/)"]
+        ];
+
+        (rec.movimientos || []).forEach(m => {
+          rows.push([m.concepto, m.tipo, m.tipo === "reposicion" ? -m.monto : m.monto]);
+        });
+
+        const csvContent = "\uFEFF" + rows
+          .map(r => r.map(cell => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
+          .join("\n");
+
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `arqueo_apaymarket_${rec.date}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("📊 Archivo Excel (.csv) descargado");
+      }
+
+      // ================= RESPALDO JSON =================
+      function exportBackupJSON() {
+        const payload = {
+          app: "Arqueo y Cuadre de Caja ApayMarket",
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          data: state
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `respaldo_apaymarket_${getTodayISO()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("⬇️ Copia de seguridad (.json) descargada");
+      }
+
+      function importBackupJSON(file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            const incoming = parsed.data && parsed.data.records ? parsed.data : parsed;
+            if (!incoming || !incoming.records || Object.keys(incoming.records).length === 0) {
+              alert("El archivo seleccionado no contiene registros válidos de ApayMarket.");
+              return;
+            }
+            const count = Object.keys(incoming.records).length;
+            if (!confirm(`Se encontraron ${count} registro(s) en el respaldo. ¿Deseas restaurarlos y combinarlos con tu historial actual?`)) {
+              return;
+            }
+            state.records = { ...state.records, ...incoming.records };
+            state.currentDate = getSortedDates()[0];
+            saveState();
+            renderDateSelector();
+            populateFormFromRecord();
+            showToast(`✅ Respaldo restaurado (${count} días)`);
+          } catch (err) {
+            alert("No se pudo leer el archivo de respaldo. Verifica que sea un .json válido.");
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      // ================= EVENTOS GENERALES =================
+      function initEvents() {
+        // Cambio de fecha en desplegable
+        document.getElementById("dateSelector").addEventListener("change", (e) => {
+          state.currentDate = e.target.value;
+          saveState();
+          populateFormFromRecord();
+        });
+
+        // Metadatos
+        ["metaEncargado", "metaTurno", "metaHora", "metaObservaciones"].forEach(id => {
+          const propMap = {
+            metaEncargado: "encargado",
+            metaTurno: "turno",
+            metaHora: "hora",
+            metaObservaciones: "observaciones"
+          };
+          document.getElementById(id).addEventListener("input", (e) => {
+            const rec = getCurrentRecord();
+            rec[propMap[id]] = e.target.value;
+            saveState();
+          });
+        });
+
+        // Wester
+        const westerInp = document.getElementById("inputWester");
+        westerInp.addEventListener("input", () => {
+          const rec = getCurrentRecord();
+          rec.wester = round2(numVal(westerInp.value));
+          updateCalculationsUI();
+          saveState();
+        });
+        westerInp.addEventListener("focus", () => westerInp.select());
+
+        // Agregar movimiento
+        document.getElementById("btnAddMov").addEventListener("click", () => {
+          const tipo = document.getElementById("movTipo").value;
+          const conceptoEl = document.getElementById("movConcepto");
+          const montoEl = document.getElementById("movMonto");
+          const concepto = conceptoEl.value.trim();
+          const monto = round2(numVal(montoEl.value));
+
+          if (!concepto || monto <= 0) {
+            showToast("⚠️ Ingresa un concepto y un monto mayor a 0");
+            return;
+          }
+
+          const rec = getCurrentRecord();
+          rec.movimientos.push({ tipo, concepto, monto });
+          conceptoEl.value = "";
+          montoEl.value = "";
+          renderMovimientos();
+          updateCalculationsUI();
+          saveState();
+          conceptoEl.focus();
+        });
+
+        document.getElementById("movMonto").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            document.getElementById("btnAddMov").click();
+          }
+        });
+
+        // Jalar del día anterior
+        document.getElementById("btnSyncPrev").addEventListener("click", () => {
+          const rec = getCurrentRecord();
+          const prev = getPreviousRecord(rec.date);
+          if (!prev) {
+            showToast("ℹ️ No hay un registro de día anterior para copiar");
+            return;
+          }
+          if (!confirm(`¿Copiar los saldos finales del ${formatDatePE(prev.date)} como Saldo Inicial de hoy?`)) return;
+          const prevCalc = computeRecord(prev);
+          rec.inicial = {
+            billetes: prevCalc.totalBilletes,
+            monedas: prevCalc.totalMonedas,
+            kasnet: round2(prev.equivalentes.kasnet),
+            kasnetPos: round2(prev.equivalentes.kasnetPos),
+            rdRecaudo: round2(prev.equivalentes.rdRecaudo),
+            rdRecarga: round2(prev.equivalentes.rdRecarga),
+            yape: round2(prev.equivalentes.yape),
+            claro: round2(prev.equivalentes.claro)
+          };
+          populateFormFromRecord();
+          saveState();
+          showToast(`↺ Saldos iniciales jalados del ${formatDatePE(prev.date)}`);
+        });
+
+        // Nuevo Día Modal
+        document.getElementById("btnNewDay").addEventListener("click", () => {
+          document.getElementById("newDayDate").value = getTodayISO();
+          document.getElementById("modalNewDay").classList.add("open");
+        });
+
+        document.getElementById("btnConfirmNewDay").addEventListener("click", () => {
+          const dateISO = document.getElementById("newDayDate").value;
+          const carryOver = document.getElementById("chkCarryOver").checked;
+          if (!dateISO) {
+            showToast("⚠️ Selecciona una fecha válida");
+            return;
+          }
+          if (state.records[dateISO]) {
+            state.currentDate = dateISO;
+            showToast(`📅 Abriendo registro existente del ${formatDatePE(dateISO)}`);
+          } else {
+            const prev = carryOver ? getPreviousRecord(dateISO) : null;
+            state.records[dateISO] = createEmptyRecord(dateISO, prev);
+            state.currentDate = dateISO;
+            showToast(`✅ Nuevo día creado: ${formatDatePE(dateISO)}`);
+          }
+          saveState();
+          renderDateSelector();
+          populateFormFromRecord();
+          document.getElementById("modalNewDay").classList.remove("open");
+        });
+
+        // Eliminar Día
+        document.getElementById("btnDeleteDay").addEventListener("click", () => {
+          const dates = getSortedDates();
+          if (dates.length <= 1) {
+            showToast("⚠️ Debe quedar al menos un registro guardado");
+            return;
+          }
+          const rec = getCurrentRecord();
+          if (!confirm(`¿Seguro que deseas eliminar el arqueo del ${formatDatePE(rec.date)}?`)) return;
+          delete state.records[rec.date];
+          state.currentDate = getSortedDates()[0];
+          saveState();
+          renderDateSelector();
+          populateFormFromRecord();
+          showToast("🗑️ Registro eliminado");
+        });
+
+        // Imprimir A4
+        document.getElementById("btnPrintA4").addEventListener("click", () => {
+          triggerPrint("a4");
+        });
+
+        // Vista previa e impresión Ticket 80mm
+        const openTicketModal = () => {
+          const rec = getCurrentRecord();
+          if (!rec.hora) {
+            rec.hora = getCurrentTimeHHMM();
+            document.getElementById("metaHora").value = rec.hora;
+          }
+          refreshTicketPreview();
+          document.getElementById("modalTicket").classList.add("open");
+        };
+
+        const refreshTicketPreview = () => {
+          const includeDenoms = document.getElementById("chkTicketDetail").checked;
+          document.getElementById("ticketPreviewContainer").innerHTML = buildTicketHTML(includeDenoms);
+        };
+
+        document.getElementById("btnPreviewTicket").addEventListener("click", openTicketModal);
+        document.getElementById("chkTicketDetail").addEventListener("change", refreshTicketPreview);
+        document.getElementById("btnConfirmPrintTicket").addEventListener("click", () => {
+          triggerPrint("ticket");
+        });
+
+        // Cerrar modales
+        document.querySelectorAll("[data-close]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.getElementById(btn.dataset.close).classList.remove("open");
+          });
+        });
+
+        // Exportar CSV & Respaldo JSON
+        document.getElementById("btnExportCSV").addEventListener("click", exportCurrentDayCSV);
+        document.getElementById("btnExportBackup").addEventListener("click", exportBackupJSON);
+        document.getElementById("btnImportBackup").addEventListener("click", () => {
+          document.getElementById("fileImportBackup").click();
+        });
+        document.getElementById("fileImportBackup").addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (file) importBackupJSON(file);
+          e.target.value = "";
+        });
+      }
+
+      // ================= INICIO =================
+      buildStaticTables();
+      loadState();
+      renderDateSelector();
+      populateFormFromRecord();
+      initEvents();
+    })();
+  </script>
+</body>
+</html>
